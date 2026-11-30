@@ -1,0 +1,6 @@
+# Runtime data: briefs, reports and tests are written on this machine.
+briefs/
+reports/
+tests/
+
+.DS_Store
