@@ -16,6 +16,25 @@ brief-and-PR flow without a spec.
   generated agent skill folders committed to a repository. A target repository keeps only the
   OpenSpec change files it needs.
 
+## Context discipline
+
+Workers start from the GitHub Item and the named OpenSpec change for the task, not by
+scanning the repository's spec directories. Documentation in those directories grows well
+past what a single task needs, and loading it wholesale displaces the code and requirements
+the worker actually has to reason about.
+
+- Start with the Item issue and the named OpenSpec change.
+- Use `openspec status` and `openspec instructions` to locate the relevant artifacts for
+  that change instead of listing or reading directories by hand.
+- Read only the current change, the capability specs it affects, and the code needed for
+  the task.
+- Do not bulk-read `openspec/specs`, `openspec/changes/archive`, or unrelated proposals.
+- Read archived changes only when the task requires historical research, and only the
+  specific archives that research needs.
+
+This keeps the working context small so the agent reasons about the current change and its
+code, rather than overloading its context with documentation from every other change.
+
 ## Lifecycle
 
 1. **Start from an Item issue.** The work begins from a GitHub Item issue. The proposal links
