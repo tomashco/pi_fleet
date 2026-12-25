@@ -84,6 +84,14 @@ that has to guess these will guess wrong.
   says (pulling in the base branch, rewriting history, a force-push), say what it brings in
   and let the operator choose before starting a worker.
 
+## Requirements workflow
+
+When a change alters behavior and its requirements deserve approval before code exists, run the
+OpenSpec workflow in [openspec-workflow.md](openspec-workflow.md): explore without edits, agree
+architecture with the operator, create the change, get the operator's approval, implement with
+review, then archive in a small follow-up PR right after merge. GitHub Issues remain the
+planning and status authority; OpenSpec tracks behavioral requirements.
+
 ## Models
 
 Pass a model per role instead of letting every worker inherit yours: a cheap model for

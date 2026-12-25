@@ -55,7 +55,7 @@ pi_fleet/
 ├── install.sh                    copies the configuration into the pi agent directory
 ├── agent/                        the installed configuration, laid out as it lands
 │   ├── AGENTS.md                 global pointer to the fleet, appended as a marked block
-│   ├── skills/fleet-manager/
+│   ├── skills/fleet-manager/      doctrine and the OpenSpec workflow guide
 │   ├── agents/fleet-worker.md
 │   └── coordinators/{managers,leads}/
 ├── bin/seed.sh                   runs <worktree>/.pi-fleet/seed.sh when a repo provides one
@@ -74,6 +74,24 @@ gitignored, created by `install.sh`, and hold what the workers write.
 3. Herdsman returns the result to its owner. There is no polling and no completion script.
 4. The Manager reads the report's `## Manager summary` and reports to you: verdict, findings,
    what is unverified, what needs a decision.
+
+## Requirements with OpenSpec
+
+When a change alters behavior and the requirements are worth approving before code exists,
+use the OpenSpec workflow described in
+[`agent/skills/fleet-manager/openspec-workflow.md`](agent/skills/fleet-manager/openspec-workflow.md).
+It starts from a GitHub Item issue, explores without code edits, agrees architecture with the
+operator, creates an OpenSpec change (proposal, delta specs, tasks, optional design), gets the
+operator's approval before implementation, ships code and spec in one reviewed PR, and archives
+the spec in a small PR immediately after merge. Main's specs lag the implementation until that
+archive PR merges.
+
+GitHub Issues stay the authority for OKR, KR and Item planning and status; OpenSpec tracks
+behavioral requirements. There is no two-way sync, no bulk migration of historical docs, and no
+generated skill folders. Validation is `openspec validate --all --strict`, alongside each
+target repository's own tests.
+
+Small fixes, behavior-preserving refactors and chores stay on the normal brief-and-PR flow.
 
 ## Seeding a slot
 
